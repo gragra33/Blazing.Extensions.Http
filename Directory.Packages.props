@@ -39,7 +39,7 @@
 
   <ItemGroup>
     <!-- Third-party packages used in samples -->
-    <PackageVersion Include="Blazing.Extensions.DependencyInjection" Version="3.0.1" />
+    <PackageVersion Include="Blazing.Extensions.DependencyInjection" Version="3.1.0" />
     <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 
     <!-- SourceLink for source linking support. 10.0.404 is the newest release that supports
