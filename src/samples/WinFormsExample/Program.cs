@@ -26,9 +26,8 @@ internal static class Program
                 client.Timeout = TimeSpan.FromMinutes(30);
             });
 
-            // Auto-discover and register all services with AutoRegister attribute
-            // Specify the current assembly to ensure all types are found
-            services.Register(typeof(Program).Assembly);
+            // Register all services marked with the AutoRegister attribute (source generated)
+            services.Register();
 
             // Build service provider
             ServiceProvider = services.BuildServiceProvider();

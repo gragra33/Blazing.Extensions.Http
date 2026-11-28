@@ -27,9 +27,8 @@ public partial class App : Application
                 client.Timeout = TimeSpan.FromMinutes(30);
             });
 
-            // Auto-discover and register all services, ViewModels, and Views with AutoRegister attribute
-            // Specify the current assembly to ensure all types are found
-            services.Register(typeof(App).Assembly);
+            // Register all services, ViewModels, and Views marked with the AutoRegister attribute (source generated)
+            services.Register();
         });
 
         // Resolve and show main window

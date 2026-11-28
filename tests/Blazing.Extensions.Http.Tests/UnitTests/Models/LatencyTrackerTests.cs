@@ -9,9 +9,9 @@ public class LatencyTrackerTests
         var tracker = new LatencyTracker();
 
         // Assert
-        tracker.PacketCount.Should().Be(0);
-        tracker.PacketAvg.Should().Be(0);
-        tracker.TimeToFirstByte.Should().BeNull();
+        tracker.PacketCount.ShouldBe(0);
+        tracker.PacketAvg.ShouldBe(0);
+        tracker.TimeToFirstByte.ShouldBeNull();
     }
 
     [Fact]
@@ -25,9 +25,9 @@ public class LatencyTrackerTests
         tracker.UpdatePacketLatency(firstPacketNs);
 
         // Assert
-        tracker.TimeToFirstByte.Should().NotBeNull();
-        tracker.TimeToFirstByte!.Value.Should().BeApproximately(50, 0.1); // 50ms
-        tracker.PacketCount.Should().Be(0); // First packet is TTFB, not counted in streaming stats
+        tracker.TimeToFirstByte.ShouldNotBeNull();
+        tracker.TimeToFirstByte!.Value.ShouldBe(50, 0.1); // 50ms
+        tracker.PacketCount.ShouldBe(0); // First packet is TTFB, not counted in streaming stats
     }
 
     [Fact]
@@ -45,10 +45,10 @@ public class LatencyTrackerTests
         tracker.UpdatePacketLatency(30_000_000); // 30ms
 
         // Assert
-        tracker.PacketCount.Should().Be(3);
-        tracker.PacketAvgMs.Should().BeApproximately(20, 0.1); // Average of 10, 20, 30
-        tracker.PacketMinMs.Should().BeApproximately(10, 0.1);
-        tracker.PacketMaxMs.Should().BeApproximately(30, 0.1);
+        tracker.PacketCount.ShouldBe(3);
+        tracker.PacketAvgMs.ShouldBe(20, 0.1); // Average of 10, 20, 30
+        tracker.PacketMinMs.ShouldBe(10, 0.1);
+        tracker.PacketMaxMs.ShouldBe(30, 0.1);
     }
 
     [Fact]
@@ -62,8 +62,8 @@ public class LatencyTrackerTests
         tracker.UpdatePacketLatency(8);
 
         // Assert
-        tracker.PacketCount.Should().Be(0);
-        tracker.TimeToFirstByte.Should().BeNull();
+        tracker.PacketCount.ShouldBe(0);
+        tracker.TimeToFirstByte.ShouldBeNull();
     }
 
     [Fact]
@@ -76,7 +76,7 @@ public class LatencyTrackerTests
         var min = tracker.PacketMinMs;
 
         // Assert
-        min.Should().Be(-1);
+        min.ShouldBe(-1);
     }
 
     [Fact]
@@ -89,7 +89,7 @@ public class LatencyTrackerTests
         var max = tracker.PacketMaxMs;
 
         // Assert
-        max.Should().Be(-1);
+        max.ShouldBe(-1);
     }
 
     [Fact]
@@ -104,6 +104,6 @@ public class LatencyTrackerTests
         var current = tracker.CurrentPacketPacketMs;
 
         // Assert
-        current.Should().BeApproximately(25, 0.1);
+        current.ShouldBe(25, 0.1);
     }
 }
