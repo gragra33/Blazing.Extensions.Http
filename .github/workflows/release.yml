@@ -11,6 +11,7 @@ env:
 
 permissions:
   contents: write
+  id-token: write # OIDC token for NuGet trusted publishing
 
 jobs:
     release:
@@ -97,16 +98,28 @@ jobs:
                     echo "exists=false" >> $GITHUB_OUTPUT
                   fi
 
-            - name: Version already tagged
+            # Publishing is decided by what is on NuGet, not by the tag, so a run whose push
+            # failed after the tag was created can be re-run and still publish.
+            - name: Check if this version is already on NuGet
+              id: nuget_check
+              run: |
+                  VERSION="${{ steps.version.outputs.version }}"
+                  if curl -sf "https://api.nuget.org/v3-flatcontainer/blazing.extensions.http/index.json" | grep -q "\"${VERSION,,}\""; then
+                    echo "published=true" >> $GITHUB_OUTPUT
+                  else
+                    echo "published=false" >> $GITHUB_OUTPUT
+                  fi
+
+            - name: Version already published
               # Fail fast with a clear error so maintainers know they need to bump
               # <Version> before pushing to master. A silent no-op release is hard to diagnose.
-              if: steps.tag_check.outputs.exists == 'true'
+              if: steps.nuget_check.outputs.published == 'true'
               run: |
-                  echo "::error::Tag ${{ steps.version.outputs.tag }} already exists. Bump <Version> in Blazing.Extensions.Http.csproj before pushing to master."
+                  echo "::error::Version ${{ steps.version.outputs.version }} is already on NuGet. Bump <Version> in Blazing.Extensions.Http.csproj before pushing to master."
                   exit 1
 
             - name: Pack NuGet packages
-              if: steps.tag_check.outputs.exists == 'false'
+              if: steps.nuget_check.outputs.published == 'false'
               run: |
                   dotnet pack src/Blazing.Extensions.Http/Blazing.Extensions.Http.csproj \
                     --no-build --configuration Release --output ./artifacts
@@ -114,26 +127,33 @@ jobs:
             # Push to NuGet.org BEFORE creating the GitHub Release. If the push fails
             # (expired key, transient outage, etc.) the release tag is not yet created,
             # so no orphaned GitHub Release exists without a corresponding NuGet package.
+            - name: NuGet login (OIDC trusted publishing)
+              if: steps.nuget_check.outputs.published == 'false'
+              uses: NuGet/login@v1
+              id: login
+              with:
+                  user: ${{ secrets.NUGET_USER }}
+
             - name: Push Blazing.Extensions.Http to NuGet.org
-              if: steps.tag_check.outputs.exists == 'false'
+              if: steps.nuget_check.outputs.published == 'false'
               run: |
                   dotnet nuget push \
                     "./artifacts/Blazing.Extensions.Http.${{ steps.version.outputs.version }}.nupkg" \
-                    --api-key ${{ secrets.NUGET_API_KEY }} \
+                    --api-key ${{ steps.login.outputs.NUGET_API_KEY }} \
                     --source https://api.nuget.org/v3/index.json \
                     --skip-duplicate
 
             - name: Push Blazing.Extensions.Http symbols to NuGet.org
-              if: steps.tag_check.outputs.exists == 'false'
+              if: steps.nuget_check.outputs.published == 'false'
               run: |
                   dotnet nuget push \
                     "./artifacts/Blazing.Extensions.Http.${{ steps.version.outputs.version }}.snupkg" \
-                    --api-key ${{ secrets.NUGET_API_KEY }} \
+                    --api-key ${{ steps.login.outputs.NUGET_API_KEY }} \
                     --source https://api.nuget.org/v3/index.json \
                     --skip-duplicate
 
             - name: Create GitHub Release
-              if: steps.tag_check.outputs.exists == 'false'
+              if: steps.nuget_check.outputs.published == 'false' && steps.tag_check.outputs.exists == 'false'
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               run: |
