@@ -1795,6 +1795,11 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## History
 
+### V2.3.0 - 29 November 2026
+
+- **Samples** - updated to Blazing.Extensions.DependencyInjection 3.1.0
+- **Release Workflow** - packages are now published with NuGet Trusted Publishing (OIDC); no library API changes
+
 ### V2.2.0 - 28 November 2026
 
 - **.NET 11.0 Support** - the library, samples and tests now also target `net11.0` / `net11.0-windows`
