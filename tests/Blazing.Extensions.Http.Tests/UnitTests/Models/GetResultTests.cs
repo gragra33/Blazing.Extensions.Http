@@ -10,10 +10,10 @@ public class GetResultTests
         var result = GetResult.Ok();
 
         // Assert
-        result.IsSuccess.Should().BeTrue();
-        result.StatusCode.Should().Be(HttpStatusCode.OK);
-        result.ErrorMessage.Should().BeNull();
-        result.Exception.Should().BeNull();
+        result.IsSuccess.ShouldBeTrue();
+        result.StatusCode.ShouldBe(HttpStatusCode.OK);
+        result.ErrorMessage.ShouldBeNull();
+        result.Exception.ShouldBeNull();
     }
 
     [Fact]
@@ -23,8 +23,8 @@ public class GetResultTests
         var result = GetResult.Ok(HttpStatusCode.NoContent);
 
         // Assert
-        result.IsSuccess.Should().BeTrue();
-        result.StatusCode.Should().Be(HttpStatusCode.NoContent);
+        result.IsSuccess.ShouldBeTrue();
+        result.StatusCode.ShouldBe(HttpStatusCode.NoContent);
     }
 
     [Fact]
@@ -34,10 +34,10 @@ public class GetResultTests
         var result = GetResult.Failed(HttpStatusCode.NotFound, "Not Found: /missing");
 
         // Assert
-        result.IsSuccess.Should().BeFalse();
-        result.StatusCode.Should().Be(HttpStatusCode.NotFound);
-        result.ErrorMessage.Should().Be("Not Found: /missing");
-        result.Exception.Should().BeNull();
+        result.IsSuccess.ShouldBeFalse();
+        result.StatusCode.ShouldBe(HttpStatusCode.NotFound);
+        result.ErrorMessage.ShouldBe("Not Found: /missing");
+        result.Exception.ShouldBeNull();
     }
 
     [Fact]
@@ -47,9 +47,9 @@ public class GetResultTests
         var result = GetResult.Failed(null, "Cancelled");
 
         // Assert
-        result.IsSuccess.Should().BeFalse();
-        result.StatusCode.Should().BeNull();
-        result.ErrorMessage.Should().Be("Cancelled");
+        result.IsSuccess.ShouldBeFalse();
+        result.StatusCode.ShouldBeNull();
+        result.ErrorMessage.ShouldBe("Cancelled");
     }
 
     [Fact]
@@ -62,9 +62,9 @@ public class GetResultTests
         var result = GetResult.Failed(null, ex.Message, ex);
 
         // Assert
-        result.Exception.Should().BeSameAs(ex);
-        result.ErrorMessage.Should().Be("network failure");
-        result.IsSuccess.Should().BeFalse();
+        result.Exception.ShouldBeSameAs(ex);
+        result.ErrorMessage.ShouldBe("network failure");
+        result.IsSuccess.ShouldBeFalse();
     }
 
     [Fact]
@@ -74,7 +74,7 @@ public class GetResultTests
         var result = GetResult.Ok();
 
         // Assert
-        result.Should().BeAssignableTo<ResultBase>();
+        result.ShouldBeAssignableTo<ResultBase>();
     }
 
     [Fact]
@@ -84,8 +84,8 @@ public class GetResultTests
         var result = GetResult.Ok(HttpStatusCode.OK);
 
         // Assert
-        result.ErrorMessage.Should().BeNull();
-        result.Exception.Should().BeNull();
+        result.ErrorMessage.ShouldBeNull();
+        result.Exception.ShouldBeNull();
     }
 
     [Theory]
@@ -99,7 +99,7 @@ public class GetResultTests
         var result = GetResult.Failed(code, "error");
 
         // Assert
-        result.IsSuccess.Should().BeFalse();
-        result.StatusCode.Should().Be(code);
+        result.IsSuccess.ShouldBeFalse();
+        result.StatusCode.ShouldBe(code);
     }
 }

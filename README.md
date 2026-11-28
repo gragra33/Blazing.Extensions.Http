@@ -6,7 +6,7 @@
 
 ## Overview
 
-High-performance HttpClient extension methods with real-time asynchronous Get/Post progress reporting, latency tracking, and detailed transfer statistics. Built for .NET 8, 9 & 10, this library provides essential functionality for file downloads, uploads, and HTTP operations requiring comprehensive monitoring and performance insights.
+High-performance HttpClient extension methods with real-time asynchronous Get/Post progress reporting, latency tracking, and detailed transfer statistics. Built for .NET 8, 9, 10 & 11, this library provides essential functionality for file downloads, uploads, and HTTP operations requiring comprehensive monitoring and performance insights.
 
 ![WPF Demo](images/Blazing.Http.Wpf.gif)
 
@@ -73,7 +73,7 @@ dotnet add package Blazing.Extensions.Http
 #### Project Reference
 
 ```xml
-<PackageReference Include="Blazing.Extensions.Http" Version="2.1.0" />
+<PackageReference Include="Blazing.Extensions.Http" Version="2.2.0" />
 ```
 
 ### Configuration
@@ -1677,7 +1677,7 @@ public async Task ConcurrentDownloadsAsync()
 
 ## Requirements
 
-- .NET 8.0, .NET 9.0 or .NET 10.0
+- .NET 8.0, .NET 9.0, .NET 10.0 or .NET 11.0
 - Microsoft.Extensions.Http 8.0.0 or later (for IHttpClientFactory support)
 
 ## Project Structure
@@ -1741,7 +1741,7 @@ Blazing.Extensions.Http/                    # Solution root
 
 ## Building
 
-The solution supports .NET 8.0, .NET 9.0, & .NET 10.0 and provides straightforward build and execution commands for all projects and samples.
+The solution supports .NET 8.0, .NET 9.0, .NET 10.0, & .NET 11.0 and provides straightforward build and execution commands for all projects and samples.
 
 ```bash
 # Build the entire solution
@@ -1766,7 +1766,7 @@ We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) f
 ### Development Setup
 
 1. Clone the repository
-2. Install .NET 8.0, .NET 9.0, or .NET 10.0 SDK
+2. Install .NET 8.0, .NET 9.0, .NET 10.0, or .NET 11.0 SDK
 3. Run `dotnet restore`
 4. Run `dotnet build`
 
@@ -1794,6 +1794,12 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - High-precision timing implemented using [Stopwatch](https://docs.microsoft.com/en-us/dotnet/api/system.diagnostics.stopwatch) for accurate performance measurements
 
 ## History
+
+### V2.2.0 - 28 November 2026
+
+- **.NET 11.0 Support** - the library, samples and tests now also target `net11.0` / `net11.0-windows`
+- **Dependency Updates** - `Microsoft.Extensions.*` sample dependencies are versioned per target framework; samples now use Blazing.Extensions.DependencyInjection 3.0.1; updated CommunityToolkit.Mvvm, Microsoft.SourceLink.GitHub and the test tooling
+- **Tests** - replaced FluentAssertions with Shouldly
 
 ### V2.1.0 - 16 April 2026
 

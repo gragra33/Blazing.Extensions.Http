@@ -12,8 +12,8 @@ public class ResumeTokenTests
         var token = new ResumeToken(TestUrl, 1024L);
 
         // Assert
-        token.Url.Should().Be(TestUrl);
-        token.BytesWritten.Should().Be(1024L);
+        token.Url.ShouldBe(TestUrl);
+        token.BytesWritten.ShouldBe(1024L);
     }
 
     [Fact]
@@ -23,7 +23,7 @@ public class ResumeTokenTests
         var token = new ResumeToken(TestUrl, 512L);
 
         // Assert
-        token.ETag.Should().BeNull();
+        token.ETag.ShouldBeNull();
     }
 
     [Fact]
@@ -33,7 +33,7 @@ public class ResumeTokenTests
         var token = new ResumeToken(TestUrl, 512L);
 
         // Assert
-        token.LastModified.Should().BeNull();
+        token.LastModified.ShouldBeNull();
     }
 
     [Fact]
@@ -46,8 +46,8 @@ public class ResumeTokenTests
         var token = new ResumeToken(TestUrl, 256L, ETag: etag);
 
         // Assert
-        token.ETag.Should().Be(etag);
-        token.LastModified.Should().BeNull();
+        token.ETag.ShouldBe(etag);
+        token.LastModified.ShouldBeNull();
     }
 
     [Fact]
@@ -60,8 +60,8 @@ public class ResumeTokenTests
         var token = new ResumeToken(TestUrl, 256L, LastModified: lastModified);
 
         // Assert
-        token.LastModified.Should().Be(lastModified);
-        token.ETag.Should().BeNull();
+        token.LastModified.ShouldBe(lastModified);
+        token.ETag.ShouldBeNull();
     }
 
     [Fact]
@@ -72,7 +72,7 @@ public class ResumeTokenTests
         var token2 = new ResumeToken(TestUrl, 1024L, "\"etag1\"");
 
         // Assert
-        token1.Should().Be(token2);
+        token1.ShouldBe(token2);
     }
 
     [Fact]
@@ -83,7 +83,7 @@ public class ResumeTokenTests
         var token2 = new ResumeToken(TestUrl, 1024L);
 
         // Assert
-        token1.Should().NotBe(token2);
+        token1.ShouldNotBe(token2);
     }
 
     [Fact]
@@ -94,7 +94,7 @@ public class ResumeTokenTests
         var token2 = new ResumeToken(TestUrl, 1024L, "\"etag2\"");
 
         // Assert
-        token1.Should().NotBe(token2);
+        token1.ShouldNotBe(token2);
     }
 
     [Theory]
@@ -107,6 +107,6 @@ public class ResumeTokenTests
         var token = new ResumeToken(TestUrl, bytes);
 
         // Assert
-        token.BytesWritten.Should().Be(bytes);
+        token.BytesWritten.ShouldBe(bytes);
     }
 }

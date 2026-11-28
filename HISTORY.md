@@ -1,5 +1,16 @@
 # Blazing.Extensions.Http History
 
+## V2.2.0 - 28 November 2026
+
+### Enhancements
+
+- **.NET 11.0 support**: the library, samples and tests now also target `net11.0` / `net11.0-windows`.
+- **Per-framework dependencies**: `Microsoft.Extensions.*` and `System.Text.Json` versions are set per target framework (8.0.x, 9.0.23, 10.0.15, 11.0.0).
+- **Samples**: updated to Blazing.Extensions.DependencyInjection 3.0.1 and CommunityToolkit.Mvvm 8.4.2.
+- **Tooling**: Microsoft.SourceLink.GitHub 10.0.404; Microsoft.NET.Test.Sdk, xunit, xunit.runner.visualstudio, coverlet and NSubstitute updated.
+- **Tests**: replaced FluentAssertions with Shouldly.
+- **CI**: the build matrix and release workflow now test net11.0.
+
 ## V2.1.0 - 16 April 2026
 
 ### New Features

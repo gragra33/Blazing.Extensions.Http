@@ -27,9 +27,9 @@ public class HttpClientExtensionTests
         var result = await client.GetAsync(new Uri("http://test.example.com/file"), dest, NoopProgress());
 
         // Assert
-        result.IsSuccess.Should().BeTrue();
-        result.StatusCode.Should().Be(HttpStatusCode.OK);
-        result.ErrorMessage.Should().BeNull();
+        result.IsSuccess.ShouldBeTrue();
+        result.StatusCode.ShouldBe(HttpStatusCode.OK);
+        result.ErrorMessage.ShouldBeNull();
     }
 
     [Fact]
@@ -47,9 +47,9 @@ public class HttpClientExtensionTests
         var result = await client.GetAsync(new Uri("http://test.example.com/missing"), dest, NoopProgress());
 
         // Assert
-        result.IsSuccess.Should().BeFalse();
-        result.StatusCode.Should().Be(HttpStatusCode.NotFound);
-        result.ErrorMessage.Should().NotBeNullOrEmpty();
+        result.IsSuccess.ShouldBeFalse();
+        result.StatusCode.ShouldBe(HttpStatusCode.NotFound);
+        result.ErrorMessage.ShouldNotBeNullOrEmpty();
     }
 
     [Fact]
@@ -67,8 +67,8 @@ public class HttpClientExtensionTests
         var result = await client.GetAsync(new Uri("http://test.example.com/file"), dest, NoopProgress());
 
         // Assert
-        result.IsSuccess.Should().BeTrue();
-        dest.Length.Should().BeGreaterThan(0);
+        result.IsSuccess.ShouldBeTrue();
+        dest.Length.ShouldBeGreaterThan(0L);
     }
 
     // ── DownloadAsync tests ───────────────────────────────────────────────────
@@ -88,10 +88,10 @@ public class HttpClientExtensionTests
         var result = await client.DownloadAsync(new Uri("http://test.example.com/file"), dest, NoopProgress());
 
         // Assert
-        result.IsSuccess.Should().BeTrue();
-        result.StatusCode.Should().Be(HttpStatusCode.OK);
-        result.ResumeToken.Should().BeNull();
-        dest.Length.Should().BeGreaterThan(0);
+        result.IsSuccess.ShouldBeTrue();
+        result.StatusCode.ShouldBe(HttpStatusCode.OK);
+        result.ResumeToken.ShouldBeNull();
+        dest.Length.ShouldBeGreaterThan(0L);
     }
 
     [Fact]
@@ -109,10 +109,10 @@ public class HttpClientExtensionTests
         var result = await client.DownloadAsync(new Uri("http://test.example.com/missing"), dest, NoopProgress());
 
         // Assert
-        result.IsSuccess.Should().BeFalse();
-        result.StatusCode.Should().Be(HttpStatusCode.NotFound);
-        result.ResumeToken.Should().BeNull();
-        result.ErrorMessage.Should().NotBeNullOrEmpty();
+        result.IsSuccess.ShouldBeFalse();
+        result.StatusCode.ShouldBe(HttpStatusCode.NotFound);
+        result.ResumeToken.ShouldBeNull();
+        result.ErrorMessage.ShouldNotBeNullOrEmpty();
     }
 
     [Fact]
@@ -139,12 +139,12 @@ public class HttpClientExtensionTests
             resumeToken: resumeToken);
 
         // Assert
-        capturedRequest.Should().NotBeNull();
-        capturedRequest!.Headers.Range.Should().NotBeNull();
-        capturedRequest.Headers.Range!.Ranges.Should().ContainSingle();
-        capturedRequest.Headers.Range.Ranges.Single().From.Should().Be(512L);
-        capturedRequest.Headers.Range.Ranges.Single().To.Should().BeNull();
-        result.IsSuccess.Should().BeTrue();
+        capturedRequest.ShouldNotBeNull();
+        capturedRequest!.Headers.Range.ShouldNotBeNull();
+        capturedRequest.Headers.Range!.Ranges.ShouldHaveSingleItem();
+        capturedRequest.Headers.Range.Ranges.Single().From.ShouldBe((long?)512L);
+        capturedRequest.Headers.Range.Ranges.Single().To.ShouldBeNull();
+        result.IsSuccess.ShouldBeTrue();
     }
 
     [Fact]
@@ -166,10 +166,10 @@ public class HttpClientExtensionTests
             resumeToken: resumeToken);
 
         // Assert
-        result.IsSuccess.Should().BeFalse();
-        result.StatusCode.Should().Be(HttpStatusCode.OK);
-        result.ResumeToken.Should().BeNull();
-        result.ErrorMessage.Should().Contain("Range");
+        result.IsSuccess.ShouldBeFalse();
+        result.StatusCode.ShouldBe(HttpStatusCode.OK);
+        result.ResumeToken.ShouldBeNull();
+        result.ErrorMessage.ShouldNotBeNull().ShouldContain("Range");
     }
 
     [Fact]
@@ -192,9 +192,9 @@ public class HttpClientExtensionTests
             resumeToken: resumeToken);
 
         // Assert
-        result.IsSuccess.Should().BeTrue();
-        result.StatusCode.Should().Be(HttpStatusCode.PartialContent);
-        result.ResumeToken.Should().BeNull();
+        result.IsSuccess.ShouldBeTrue();
+        result.StatusCode.ShouldBe(HttpStatusCode.PartialContent);
+        result.ResumeToken.ShouldBeNull();
     }
 
     [Fact]
@@ -223,10 +223,10 @@ public class HttpClientExtensionTests
             cancellationToken: cts.Token);
 
         // Assert
-        result.IsSuccess.Should().BeFalse();
-        result.StatusCode.Should().BeNull();
-        result.ResumeToken.Should().NotBeNull();
-        result.ResumeToken!.BytesWritten.Should().Be(256);
+        result.IsSuccess.ShouldBeFalse();
+        result.StatusCode.ShouldBeNull();
+        result.ResumeToken.ShouldNotBeNull();
+        result.ResumeToken!.BytesWritten.ShouldBe(256L);
     }
 
     [Fact]
@@ -254,8 +254,8 @@ public class HttpClientExtensionTests
             resumeToken: resumeToken);
 
         // Assert
-        capturedRequest.Should().NotBeNull();
-        capturedRequest!.Headers.TryGetValues("If-Range", out var values).Should().BeTrue();
-        values.Should().ContainSingle(v => v == etag);
+        capturedRequest.ShouldNotBeNull();
+        capturedRequest!.Headers.TryGetValues("If-Range", out var values).ShouldBeTrue();
+        values.Count(v => v == etag).ShouldBe(1);
     }
 }
