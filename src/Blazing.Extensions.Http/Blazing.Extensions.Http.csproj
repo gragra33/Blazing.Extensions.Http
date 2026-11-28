@@ -14,7 +14,7 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/gragra33/Blazing.Extensions.Http</PackageProjectUrl>
     <Copyright>Copyright (c) 2025 Graeme Grant</Copyright>
-    <PackageReleaseNotes>Version 2.2.0: Adds .NET 11.0 support (net8.0, net9.0, net10.0 and net11.0); updated package dependencies.</PackageReleaseNotes>
+    <PackageReleaseNotes>Version 2.3.0: Samples use Blazing.Extensions.DependencyInjection 3.1.0; packages are now published with NuGet Trusted Publishing. No library API changes. Version 2.2.0: Adds .NET 11.0 support (net8.0, net9.0, net10.0 and net11.0); updated package dependencies.</PackageReleaseNotes>
     <PackageReadmeFile>README.md</PackageReadmeFile>
 
     <!-- Default versioning (can be overridden in individual projects) -->
@@ -22,7 +22,7 @@
     <ApplicationVersion>2</ApplicationVersion>
     <AssemblyVersion>2.2.0.0</AssemblyVersion>
     <FileVersion>2.2.0.0</FileVersion>
-    <Version>2.2.0</Version>
+    <Version>2.3.0</Version>
     
   </PropertyGroup>
 
