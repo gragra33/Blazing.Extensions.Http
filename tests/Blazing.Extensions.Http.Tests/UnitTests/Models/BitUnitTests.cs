@@ -14,7 +14,7 @@ public class BitUnitTests
         var name = unit.ToString();
 
         // Assert
-        name.Should().Be(expectedName);
+        name.ShouldBe(expectedName);
     }
 
     [Fact]
@@ -24,10 +24,10 @@ public class BitUnitTests
         var values = Enum.GetValues<BitUnit>();
 
         // Assert
-        values.Should().Contain(BitUnit.b);
-        values.Should().Contain(BitUnit.Kb);
-        values.Should().Contain(BitUnit.Mb);
-        values.Should().Contain(BitUnit.Gb);
-        values.Should().Contain(BitUnit.Tb);
+        values.ShouldContain(BitUnit.b);
+        values.ShouldContain(BitUnit.Kb);
+        values.ShouldContain(BitUnit.Mb);
+        values.ShouldContain(BitUnit.Gb);
+        values.ShouldContain(BitUnit.Tb);
     }
 }

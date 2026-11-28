@@ -9,11 +9,11 @@ public class TransferStateTests
         var state = new TransferState();
 
         // Assert
-        state.TotalBytes.Should().Be(0);
-        state.Total.Should().NotBeNull();
-        state.Chunk.Should().NotBeNull();
-        state.Average.Should().NotBeNull();
-        state.Maximum.Should().NotBeNull();
+        state.TotalBytes.ShouldBe(0);
+        state.Total.ShouldNotBeNull();
+        state.Chunk.ShouldNotBeNull();
+        state.Average.ShouldNotBeNull();
+        state.Maximum.ShouldNotBeNull();
     }
 
     [Fact]
@@ -29,9 +29,9 @@ public class TransferStateTests
         var afterStart = DateTimeOffset.Now;
 
         // Assert
-        state.TotalBytes.Should().Be(totalBytes);
-        state.StartTime.Should().BeOnOrAfter(beforeStart);
-        state.StartTime.Should().BeOnOrBefore(afterStart);
+        state.TotalBytes.ShouldBe(totalBytes);
+        state.StartTime.ShouldBeGreaterThanOrEqualTo(beforeStart);
+        state.StartTime.ShouldBeLessThanOrEqualTo(afterStart);
     }
 
     [Fact]
@@ -44,7 +44,7 @@ public class TransferStateTests
         state.Start(null);
 
         // Assert
-        state.TotalBytes.Should().Be(0);
+        state.TotalBytes.ShouldBe(0);
     }
 
     [Fact]
@@ -60,8 +60,8 @@ public class TransferStateTests
         var afterStop = DateTimeOffset.Now;
 
         // Assert
-        state.StopTime.Should().BeOnOrAfter(beforeStop);
-        state.StopTime.Should().BeOnOrBefore(afterStop);
+        state.StopTime.ShouldBeGreaterThanOrEqualTo(beforeStop);
+        state.StopTime.ShouldBeLessThanOrEqualTo(afterStop);
     }
 
     [Fact]
@@ -76,7 +76,7 @@ public class TransferStateTests
         var percentage = state.CalcProgressPercentage();
 
         // Assert
-        percentage.Should().BeApproximately(0.5, 0.001);
+        percentage.ShouldBe(0.5, 0.001);
     }
 
     [Fact]
@@ -90,7 +90,7 @@ public class TransferStateTests
         var percentage = state.CalcProgressPercentage();
 
         // Assert
-        percentage.Should().Be(-1);
+        percentage.ShouldBe(-1);
     }
 
     [Fact]
@@ -107,8 +107,8 @@ public class TransferStateTests
         // Assert
         // Remaining = 2048 - 1024 = 1024 bytes
         // CalcRemainingSize divides by 1024 while size > 1024, so 1024 stays as bytes
-        bytes.Should().BeApproximately(1024, 1);
-        unit.Should().Be(ByteUnit.B);
+        bytes.ShouldBe(1024, 1);
+        unit.ShouldBe(ByteUnit.B);
     }
 
     [Fact]
@@ -122,8 +122,8 @@ public class TransferStateTests
         var (bytes, unit) = state.CalcRemainingSize();
 
         // Assert
-        bytes.Should().Be(0);
-        unit.Should().Be(ByteUnit.B);
+        bytes.ShouldBe(0);
+        unit.ShouldBe(ByteUnit.B);
     }
 
     [Fact]
@@ -138,10 +138,10 @@ public class TransferStateTests
         state.Update(1024);
 
         // Assert
-        state.Total.Transferred.Should().Be(1024);
-        state.Chunk.Transferred.Should().Be(1024);
-        state.Average.Count.Should().Be(1);
-        state.Total.Elapsed.TotalMilliseconds.Should().BeGreaterThan(0);
+        state.Total.Transferred.ShouldBe(1024L);
+        state.Chunk.Transferred.ShouldBe(1024L);
+        state.Average.Count.ShouldBe(1);
+        state.Total.Elapsed.TotalMilliseconds.ShouldBeGreaterThan(0);
     }
 
     [Fact]
@@ -160,9 +160,9 @@ public class TransferStateTests
         state.Update(200);
 
         // Assert
-        state.Total.Transferred.Should().Be(800);
-        state.Maximum.Transferred.Should().BeGreaterThan(0);
-        state.Average.Count.Should().Be(3);
+        state.Total.Transferred.ShouldBe(800L);
+        state.Maximum.Transferred.ShouldBeGreaterThan(0L);
+        state.Average.Count.ShouldBe(3);
     }
 
     [Fact]
@@ -176,7 +176,7 @@ public class TransferStateTests
         state.Latency = latency;
 
         // Assert
-        state.Latency.Should().BeSameAs(latency);
+        state.Latency.ShouldBeSameAs(latency);
     }
 
     [Fact]
@@ -190,7 +190,7 @@ public class TransferStateTests
         state.TTFB = ttfb;
 
         // Assert
-        state.TTFB.Should().Be(ttfb);
+        state.TTFB.ShouldBe(ttfb);
     }
 
     // ── startOffset pre-seeding tests ────────────────────────────────────────
@@ -205,8 +205,8 @@ public class TransferStateTests
         state.Start(1000, 0);
 
         // Assert
-        state.StartOffset.Should().Be(0);
-        state.Total.Transferred.Should().Be(0);
+        state.StartOffset.ShouldBe(0L);
+        state.Total.Transferred.ShouldBe(0L);
     }
 
     [Fact]
@@ -219,8 +219,8 @@ public class TransferStateTests
         state.Start(1000, 400);
 
         // Assert
-        state.StartOffset.Should().Be(400);
-        state.Total.Transferred.Should().Be(400);
+        state.StartOffset.ShouldBe(400L);
+        state.Total.Transferred.ShouldBe(400L);
     }
 
     [Fact]
@@ -233,7 +233,7 @@ public class TransferStateTests
         state.Start(1000, 400);
 
         // Assert — 400 out of 1000 = 40 %
-        state.CalcProgressPercentage().Should().BeApproximately(0.4, 0.001);
+        state.CalcProgressPercentage().ShouldBe(0.4, 0.001);
     }
 
     [Fact]
@@ -247,8 +247,8 @@ public class TransferStateTests
 
         // Assert — remaining = 2048 bytes = 2 KiB
         var (bytes, unit) = state.CalcRemainingSize();
-        bytes.Should().BeApproximately(2, 0.001);
-        unit.Should().Be(ByteUnit.KiB);
+        bytes.ShouldBe(2, 0.001);
+        unit.ShouldBe(ByteUnit.KiB);
     }
 
     [Fact]
@@ -261,8 +261,8 @@ public class TransferStateTests
         state.Start(500);
 
         // Assert
-        state.StartOffset.Should().Be(0);
-        state.Total.Transferred.Should().Be(0);
-        state.TotalBytes.Should().Be(500);
+        state.StartOffset.ShouldBe(0L);
+        state.Total.Transferred.ShouldBe(0L);
+        state.TotalBytes.ShouldBe(500);
     }
 }

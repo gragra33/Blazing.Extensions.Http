@@ -1,8 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- Multi-target .NET 8.0, .NET 9.0, and .NET 10.0 for maximum compatibility -->
-    <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+    <!-- Multi-target .NET 8.0, .NET 9.0, .NET 10.0, and .NET 11.0 for maximum compatibility -->
+    <TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
 
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <PackageId>Blazing.Extensions.Http</PackageId>
@@ -14,15 +14,15 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/gragra33/Blazing.Extensions.Http</PackageProjectUrl>
     <Copyright>Copyright (c) 2025 Graeme Grant</Copyright>
-    <PackageReleaseNotes>Version 2.1.0: Resumable downloads via DownloadAsync with ResumeToken and HTTP Range Requests; result-based API (GetResult/DownloadResult); updated Console, WinForms, and WPF samples with cancel/resume UI; 255 passing tests across net8.0, net9.0, and net10.0</PackageReleaseNotes>
+    <PackageReleaseNotes>Version 2.2.0: Adds .NET 11.0 support (net8.0, net9.0, net10.0 and net11.0); updated package dependencies.</PackageReleaseNotes>
     <PackageReadmeFile>README.md</PackageReadmeFile>
 
     <!-- Default versioning (can be overridden in individual projects) -->
-    <ApplicationDisplayVersion>2.1.0</ApplicationDisplayVersion>
+    <ApplicationDisplayVersion>2.2.0</ApplicationDisplayVersion>
     <ApplicationVersion>2</ApplicationVersion>
-    <AssemblyVersion>2.1.0.0</AssemblyVersion>
-    <FileVersion>2.1.0.0</FileVersion>
-    <Version>2.1.0</Version>
+    <AssemblyVersion>2.2.0.0</AssemblyVersion>
+    <FileVersion>2.2.0.0</FileVersion>
+    <Version>2.2.0</Version>
     
   </PropertyGroup>
 

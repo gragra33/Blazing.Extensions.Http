@@ -12,11 +12,11 @@ public class DownloadResultTests
         var result = DownloadResult.Ok();
 
         // Assert
-        result.IsSuccess.Should().BeTrue();
-        result.StatusCode.Should().Be(HttpStatusCode.OK);
-        result.ResumeToken.Should().BeNull();
-        result.ErrorMessage.Should().BeNull();
-        result.Exception.Should().BeNull();
+        result.IsSuccess.ShouldBeTrue();
+        result.StatusCode.ShouldBe(HttpStatusCode.OK);
+        result.ResumeToken.ShouldBeNull();
+        result.ErrorMessage.ShouldBeNull();
+        result.Exception.ShouldBeNull();
     }
 
     [Fact]
@@ -26,9 +26,9 @@ public class DownloadResultTests
         var result = DownloadResult.Ok(HttpStatusCode.PartialContent);
 
         // Assert
-        result.IsSuccess.Should().BeTrue();
-        result.StatusCode.Should().Be(HttpStatusCode.PartialContent);
-        result.ResumeToken.Should().BeNull();
+        result.IsSuccess.ShouldBeTrue();
+        result.StatusCode.ShouldBe(HttpStatusCode.PartialContent);
+        result.ResumeToken.ShouldBeNull();
     }
 
     [Fact]
@@ -38,10 +38,10 @@ public class DownloadResultTests
         var result = DownloadResult.Failed(HttpStatusCode.NotFound, "Not Found: /file");
 
         // Assert
-        result.IsSuccess.Should().BeFalse();
-        result.StatusCode.Should().Be(HttpStatusCode.NotFound);
-        result.ErrorMessage.Should().Be("Not Found: /file");
-        result.ResumeToken.Should().BeNull();
+        result.IsSuccess.ShouldBeFalse();
+        result.StatusCode.ShouldBe(HttpStatusCode.NotFound);
+        result.ErrorMessage.ShouldBe("Not Found: /file");
+        result.ResumeToken.ShouldBeNull();
     }
 
     [Fact]
@@ -51,10 +51,10 @@ public class DownloadResultTests
         var result = DownloadResult.Failed(HttpStatusCode.OK, "Server does not support Range requests");
 
         // Assert
-        result.IsSuccess.Should().BeFalse();
-        result.StatusCode.Should().Be(HttpStatusCode.OK);
-        result.ErrorMessage.Should().Contain("Range");
-        result.ResumeToken.Should().BeNull();
+        result.IsSuccess.ShouldBeFalse();
+        result.StatusCode.ShouldBe(HttpStatusCode.OK);
+        result.ErrorMessage.ShouldNotBeNull().ShouldContain("Range");
+        result.ResumeToken.ShouldBeNull();
     }
 
     [Fact]
@@ -64,9 +64,9 @@ public class DownloadResultTests
         var result = DownloadResult.Failed(null, "Network error");
 
         // Assert
-        result.IsSuccess.Should().BeFalse();
-        result.StatusCode.Should().BeNull();
-        result.ResumeToken.Should().BeNull();
+        result.IsSuccess.ShouldBeFalse();
+        result.StatusCode.ShouldBeNull();
+        result.ResumeToken.ShouldBeNull();
     }
 
     [Fact]
@@ -79,8 +79,8 @@ public class DownloadResultTests
         var result = DownloadResult.Failed(null, ex.Message, ex);
 
         // Assert
-        result.Exception.Should().BeSameAs(ex);
-        result.IsSuccess.Should().BeFalse();
+        result.Exception.ShouldBeSameAs(ex);
+        result.IsSuccess.ShouldBeFalse();
     }
 
     [Fact]
@@ -93,10 +93,10 @@ public class DownloadResultTests
         var result = DownloadResult.Cancelled(token);
 
         // Assert
-        result.IsSuccess.Should().BeFalse();
-        result.StatusCode.Should().BeNull();
-        result.ResumeToken.Should().Be(token);
-        result.ErrorMessage.Should().BeNull();
+        result.IsSuccess.ShouldBeFalse();
+        result.StatusCode.ShouldBeNull();
+        result.ResumeToken.ShouldBe(token);
+        result.ErrorMessage.ShouldBeNull();
     }
 
     [Fact]
@@ -110,9 +110,9 @@ public class DownloadResultTests
         var result = DownloadResult.Cancelled(token, ex);
 
         // Assert
-        result.Exception.Should().BeSameAs(ex);
-        result.ResumeToken.Should().Be(token);
-        result.IsSuccess.Should().BeFalse();
+        result.Exception.ShouldBeSameAs(ex);
+        result.ResumeToken.ShouldBe(token);
+        result.IsSuccess.ShouldBeFalse();
     }
 
     [Fact]
@@ -125,7 +125,7 @@ public class DownloadResultTests
         var result = DownloadResult.Cancelled(token);
 
         // Assert
-        result.Exception.Should().BeNull();
+        result.Exception.ShouldBeNull();
     }
 
     [Fact]
@@ -135,7 +135,7 @@ public class DownloadResultTests
         var result = DownloadResult.Ok();
 
         // Assert
-        result.Should().BeAssignableTo<ResultBase>();
+        result.ShouldBeAssignableTo<ResultBase>();
     }
 
     [Fact]
@@ -148,8 +148,8 @@ public class DownloadResultTests
         var result = DownloadResult.Cancelled(token);
 
         // Assert
-        result.ResumeToken!.Url.Should().Be(TestUrl);
-        result.ResumeToken.BytesWritten.Should().Be(1024L);
-        result.ResumeToken.ETag.Should().Be("\"abc\"");
+        result.ResumeToken!.Url.ShouldBe(TestUrl);
+        result.ResumeToken.BytesWritten.ShouldBe(1024L);
+        result.ResumeToken.ETag.ShouldBe("\"abc\"");
     }
 }
