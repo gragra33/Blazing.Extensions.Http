@@ -1,5 +1,13 @@
 # Blazing.Extensions.Http History
 
+## V2.3.0 - 29 November 2026
+
+### Enhancements
+
+- **Samples**: updated to Blazing.Extensions.DependencyInjection 3.1.0.
+- **Release workflow**: packages are now published to NuGet.org with Trusted Publishing (OIDC) instead of a long-lived API key.
+- No library API changes.
+
 ## V2.2.0 - 28 November 2026
 
 ### Enhancements
